@@ -1,0 +1,299 @@
+.game-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  color: #f6f3ea;
+}
+
+.glass-shell {
+  background:
+    linear-gradient(145deg, rgba(16, 29, 42, 0.72), rgba(13, 22, 33, 0.42)),
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.16), transparent 52%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 24px 70px rgba(7, 13, 23, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.player-badge,
+.district-tooltip,
+.guide-panel,
+.basketball-panel,
+.menu-drawer,
+.icon-button {
+  pointer-events: auto;
+}
+
+.player-badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  width: min(300px, calc(100vw - 88px));
+  padding: 1rem 1.1rem;
+  border-radius: 20px;
+}
+
+.player-badge::after,
+.district-tooltip::after,
+.guide-panel::after,
+.basketball-panel::after,
+.menu-drawer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent 35%, transparent 70%, rgba(255, 221, 173, 0.08));
+}
+
+.player-badge__kicker,
+.menu-drawer__kicker,
+.menu-drawer__label,
+.district-tooltip__eyebrow,
+.guide-panel__kicker {
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.68rem;
+  color: rgba(238, 243, 248, 0.62);
+}
+
+.player-badge h1,
+.district-tooltip h2,
+.guide-panel h2,
+.menu-drawer h2 {
+  margin-top: 0.35rem;
+  font-size: 1.6rem;
+  color: #fff7ef;
+  text-shadow: 0 2px 16px rgba(255, 228, 173, 0.12);
+}
+
+.player-badge__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.65rem;
+}
+
+.player-badge__meta span {
+  padding: 0.42rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(245, 246, 248, 0.88);
+  font-size: 0.92rem;
+}
+
+.icon-button {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(12, 23, 34, 0.72);
+  color: #f6f3ea;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(8, 14, 23, 0.2);
+}
+
+.menu-drawer {
+  position: absolute;
+  top: 78px;
+  right: 18px;
+  width: min(320px, calc(100vw - 36px));
+  padding: 1rem;
+  border-radius: 22px;
+}
+
+.menu-drawer__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.menu-drawer__header .icon-button {
+  position: static;
+  width: 38px;
+  height: 38px;
+}
+
+.menu-drawer__section + .menu-drawer__section {
+  margin-top: 1rem;
+}
+
+.menu-drawer ul {
+  margin-top: 0.55rem;
+  padding-left: 1rem;
+  line-height: 1.6;
+}
+
+.menu-drawer__chips {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.7rem;
+}
+
+.menu-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.menu-chip.is-visited {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.menu-chip__dot,
+.district-tooltip__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.district-tooltip {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  width: min(360px, calc(100vw - 36px));
+  padding: 1rem 1.05rem;
+  border-radius: 22px;
+}
+
+.district-tooltip.is-focus {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.district-tooltip__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.district-tooltip p,
+.guide-panel__greeting,
+.guide-panel__summary,
+.menu-drawer p {
+  margin-top: 0.5rem;
+  color: rgba(241, 244, 247, 0.78);
+  line-height: 1.6;
+}
+
+.district-tooltip ul {
+  margin-top: 0.7rem;
+  padding-left: 1rem;
+  line-height: 1.55;
+}
+
+.guide-panel {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: min(360px, calc(100vw - 36px));
+  padding: 1rem 1.05rem;
+  border-radius: 22px;
+}
+
+.basketball-panel {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: min(330px, calc(100vw - 36px));
+  padding: 1rem 1.05rem;
+  border-radius: 22px;
+  border-color: rgba(255, 174, 117, 0.28);
+}
+
+.basketball-panel__kicker {
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.68rem;
+  color: rgba(255, 217, 188, 0.74);
+}
+
+.basketball-panel h2 {
+  margin-top: 0.35rem;
+  font-size: 1.5rem;
+  color: #fff3e6;
+}
+
+.basketball-panel p {
+  margin-top: 0.5rem;
+  color: rgba(244, 240, 233, 0.78);
+  line-height: 1.55;
+}
+
+.basketball-panel__score {
+  margin-top: 0.85rem;
+  display: inline-flex;
+  padding: 0.5rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 152, 85, 0.18);
+  color: #ffd8bf;
+  font-weight: 600;
+  box-shadow: 0 0 18px rgba(255, 146, 88, 0.14);
+}
+
+.guide-panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.guide-panel__badge {
+  padding: 0.38rem 0.58rem;
+  border-radius: 999px;
+  background: rgba(255, 126, 82, 0.24);
+  color: #ffd2bf;
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  box-shadow: 0 0 18px rgba(255, 126, 82, 0.22);
+}
+
+.guide-panel__topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
+}
+
+.guide-panel__topic {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.52rem 0.82rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4f6f8;
+  cursor: pointer;
+}
+
+.guide-panel__topic.is-active {
+  background: rgba(255, 109, 58, 0.22);
+  color: #ffb79a;
+  box-shadow: 0 0 18px rgba(255, 126, 82, 0.16);
+}
+
+@media (max-width: 720px) {
+  .player-badge {
+    width: calc(100vw - 88px);
+  }
+
+  .district-tooltip,
+  .guide-panel,
+  .basketball-panel {
+    width: calc(100vw - 36px);
+  }
+}

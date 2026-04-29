@@ -1,0 +1,70 @@
+.sky-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--bg-deep);
+}
+
+.sky-gradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 120%, var(--bg-light) 0%, var(--bg-mid) 40%, var(--bg-deep) 100%);
+  opacity: 0.8;
+}
+
+.clouds-layer {
+  position: absolute;
+  top: 0;
+  left: -20%;
+  width: 140%;
+  height: 100%;
+  background-image: radial-gradient(ellipse at center, rgba(255,255,255,0.03) 0%, transparent 60%);
+  background-size: 400px 400px;
+  opacity: 0.3;
+  animation: driftCloud 120s linear infinite;
+  pointer-events: none;
+}
+
+.clouds-layer.layer-2 {
+  background-size: 600px 600px;
+  animation-duration: 180s;
+  animation-direction: reverse;
+  opacity: 0.2;
+}
+
+.phoenix-core-glow {
+  position: absolute;
+  bottom: -20vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80vw;
+  height: 40vh;
+  background: radial-gradient(ellipse at center, rgba(255, 87, 34, 0.15) 0%, transparent 70%);
+  filter: blur(40px);
+  animation: pulseGlow 8s ease-in-out infinite;
+}
+
+.particles-container {
+  position: absolute;
+  inset: 0;
+}
+
+.phoenix-particle {
+  position: absolute;
+  background: var(--accent-orange);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent-red), 0 0 20px var(--accent-orange);
+  opacity: 0;
+  animation: floatUp 8s ease-in-out infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.5; }
+  100% { transform: translateY(-20vh) scale(1.5); opacity: 0; }
+}
